@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deekshitha Battu | Computer Science Student &amp; Multidisciplinary Tech Enthusiast</title>
+  <meta name="description" content="Personal portfolio of Deekshitha Battu — B.Tech Computer Science and Engineering student at The Apollo University, Chittoor. Multidisciplinary tech enthusiast ready to collaborate at the Microsoft Bengaluru hackathon." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            navy: '#0A0F1E',
+            surface: '#0F172A',
+            accentPurple: '#8B5CF6',
+            accentBlue: '#3B82F6',
+            accentCyan: '#06B6D4',
+          },
+          backgroundImage: {
+            'gradient-accent': 'linear-gradient(135deg, #8B5CF6 0%, #3B82F6 50%, #06B6D4 100%)',
+          },
+          animation: {
+            'float-slow': 'float 9s ease-in-out infinite',
+            'float-slower': 'float 12s ease-in-out infinite reverse',
+            'pulse-subtle': 'pulseSubtle 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
+              '50%': { transform: 'translateY(-18px) translateX(10px)' },
+            },
+            pulseSubtle: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.75' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles for Glassmorphism, Scroll Reveal, and Subtle Grid -->
+  <style>
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dot-grid backdrop */
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    }
+
+    /* Gradient Text Utility */
+    .text-gradient {
+      background: linear-gradient(135deg, #A78BFA 0%, #60A5FA 48%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.72) 0%, rgba(10, 15, 30, 0.62) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.38);
+      box-shadow: 0 20px 40px -20px rgba(59, 130, 246, 0.25),
+                  0 0 0 1px rgba(139, 92, 246, 0.15);
+    }
+
+    /* Reveal on Scroll Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* Focus outline accessibility */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #3B82F6;
+      outline-offset: 2px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-violet-500/30 selection:text-white bg-grid relative">
+
+  <!-- Ambient Glowing Orbs (Decorative Background) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div class="absolute -top-40 -left-32 w-[28rem] h-[28rem] rounded-full bg-violet-600/20 blur-[120px] animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-cyan-500/15 blur-[130px] animate-float-slower"></div>
+    <div class="absolute bottom-0 left-1/3 w-[26rem] h-[26rem] rounded-full bg-blue-600/15 blur-[120px] animate-pulse-subtle"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Full Name (Never abbreviated) -->
+        <a href="#hero" class="font-display font-bold text-base sm:text-lg tracking-tight text-white hover:text-cyan-300 transition-colors flex items-center gap-2.5 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]"></span>
+          <span>Deekshitha Battu</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+          <a href="#contact" class="px-4 py-2 rounded-full text-white bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 hover:brightness-110 transition-all shadow-lg shadow-blue-500/20">
+            Let's Connect
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="menu-toggle" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg id="icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-navy/95 backdrop-blur-xl border-b border-slate-800/80 shadow-2xl">
+      <nav class="px-4 pt-2 pb-6 space-y-2 text-base font-medium text-slate-200" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-colors">About</a>
+        <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Skills</a>
+        <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Projects</a>
+        <a href="#experience" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Experience</a>
+        <a href="#contact" class="mobile-link block text-center mt-3 px-4 py-3 rounded-xl text-white bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20">
+          Let's Connect
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Education Badge -->
+        <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-cyan-400/25 bg-slate-900/70 backdrop-blur-md text-xs sm:text-sm font-medium text-slate-200 mb-8 shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+          </span>
+          <span>B.Tech CSE · 3rd Year · The Apollo University, Chittoor</span>
+        </div>
+
+        <!-- Full Name -->
+        <h1 class="reveal delay-100 font-display font-extrabold tracking-tight text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.08]">
+          <span class="block">Deekshitha Battu</span>
+        </h1>
+
+        <!-- Headline -->
+        <p class="reveal delay-100 mt-4 sm:mt-5 font-display font-semibold text-lg sm:text-2xl lg:text-3xl text-gradient">
+          Computer Science Student | Multidisciplinary Tech Enthusiast
+        </p>
+
+        <!-- Concise Intro -->
+        <p class="reveal delay-200 mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
+          Blending computer science fundamentals, AI systems, analytics, software testing, and product thinking to build practical, well-engineered solutions — ready to collaborate at the Microsoft Bengaluru hackathon.
+        </p>
+
+        <!-- Primary & Quick Action Buttons -->
+        <div class="reveal delay-300 mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 hover:brightness-110 transition-all shadow-[0_10px_30px_-8px_rgba(59,130,246,0.55)] hover:shadow-[0_14px_34px_-6px_rgba(6,182,212,0.5)]">
+            <span>Let's Connect</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <!-- GitHub -->
+            <a href="https://github.com/Bdeekshithasowmya" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="inline-flex items-center gap-2 px-4 py-3 rounded-full glass-card text-sm font-medium text-slate-200 hover:text-white">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/deekshitha-battu-0b3999342/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="inline-flex items-center gap-2 px-4 py-3 rounded-full glass-card text-sm font-medium text-slate-200 hover:text-white">
+              <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:bdeekshithasowmya@gmail.com" aria-label="Email Deekshitha Battu" class="inline-flex items-center gap-2 px-4 py-3 rounded-full glass-card text-sm font-medium text-slate-200 hover:text-white">
+              <svg class="w-4 h-4 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span class="hidden sm:inline">Email</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK HIGHLIGHTS STRIP -->
+    <section id="highlights" class="py-6 sm:py-10" aria-label="Quick Highlights">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Highlight 1 -->
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">8.8</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-slate-400">CGPA</div>
+          </div>
+
+          <!-- Highlight 2 -->
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">45-Day</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-slate-400">Internship</div>
+          </div>
+
+          <!-- Highlight 3 -->
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">14</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-slate-400">Listed Skills</div>
+          </div>
+
+          <!-- Highlight 4 -->
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">2</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-slate-400">Featured Projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card rounded-3xl p-7 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500/70 to-transparent"></div>
+          <div class="flex flex-col md:flex-row md:items-start gap-6 md:gap-12">
+            <div class="md:w-1/3 shrink-0">
+              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">About Me</span>
+              <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-white">Versatile builder. Team-first mindset.</h2>
+            </div>
+            <div class="md:w-2/3 space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p>
+                I am <strong class="text-white font-semibold">Deekshitha Battu</strong>, a 3rd-year B.Tech Computer Science and Engineering student at The Apollo University, Chittoor, maintaining an <span class="text-white font-medium">8.8 CGPA</span>.
+              </p>
+              <p>
+                My strength lies in connecting disciplines: from core programming and AI workflows (LLMs, RAG, prompt engineering) to data analytics, software testing, and product thinking. Whether refining a solution's architecture, validating quality, or turning data into clarity, I thrive in fast-moving, collaborative hackathon teams.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL SKILLS -->
+    <section id="skills" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-violet-400">Capabilities</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">Technical Skills</h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            14 organized skills spanning engineering, applied AI, quality assurance, data, and product.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Category 1: Programming & CS -->
+          <div class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-300 mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-4">Programming &amp; Computer Science</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-violet-400/50 transition-colors">C</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-violet-400/50 transition-colors">Python</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-violet-400/50 transition-colors">Java</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-violet-400/50 transition-colors">Data Structures and Algorithms (DSA)</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Artificial Intelligence -->
+          <div class="reveal delay-100 glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-300 mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-4">Artificial Intelligence</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-blue-400/50 transition-colors">Large Language Models (LLM)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-blue-400/50 transition-colors">Retrieval-Augmented Generation (RAG)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-blue-400/50 transition-colors">Prompt Engineering</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Software Testing -->
+          <div class="reveal delay-200 glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-4">Software Testing</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-cyan-400/50 transition-colors">Manual Testing</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-cyan-400/50 transition-colors">Test Case Design</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-cyan-400/50 transition-colors">Bug Tracking</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-cyan-400/50 transition-colors">API Testing</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Database & Security -->
+          <div class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-4">Database &amp; Security</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-indigo-400/50 transition-colors">Database Management</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-indigo-400/50 transition-colors">Authentication (AuthN)</span>
+            </div>
+          </div>
+
+          <!-- Category 5: Product -->
+          <div class="reveal delay-100 glass-card rounded-2xl p-6 sm:p-7 flex flex-col md:col-span-1 lg:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5 h-full">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-300">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-display font-semibold text-lg text-white mb-2">Product</h3>
+                <p class="text-sm text-slate-400 mb-3">Aligning technical execution with user needs, clear problem scoping, and collaborative feature prioritization.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 border border-slate-700/70 text-slate-200 hover:border-fuchsia-400/50 transition-colors">Product Management</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS -->
+    <section id="projects" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Selected Work</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">Featured Projects</h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Focused on peer-driven learning platforms and hands-on data analytics.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Project 1: WINIMAE -->
+          <article class="reveal glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between group relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-44 h-44 bg-violet-600/10 rounded-full blur-3xl -translate-y-12 translate-x-12 group-hover:bg-violet-500/20 transition-colors"></div>
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/25">
+                  Platform Concept
+                </span>
+                <span class="font-display font-bold text-sm text-slate-500">01</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white group-hover:text-violet-300 transition-colors">
+                WINIMAE
+              </h3>
+              <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                A student-to-student skill exchange platform that connects learners and peer tutors through skill-based learning, recommendations, and a virtual skill exchange system.
+              </p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Peer Learning</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Recommendations</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Virtual Exchange</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Data Analytics Project -->
+          <article class="reveal delay-100 glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between group relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl -translate-y-12 translate-x-12 group-hover:bg-cyan-400/20 transition-colors"></div>
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+                  Analytics
+                </span>
+                <span class="font-display font-bold text-sm text-slate-500">02</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white group-hover:text-cyan-300 transition-colors">
+                Data Analytics Project
+              </h3>
+              <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Practical data analytics experience using Python, Excel, SQL, Power BI, and Tableau to clean, explore, and visualize structured data for actionable clarity.
+              </p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Python</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Excel</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">SQL</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Power BI</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/60">Tableau</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCE & ACHIEVEMENTS -->
+    <section id="experience" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Journey</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">Experience &amp; Achievements</h2>
+        </div>
+
+        <!-- Compact Professional Timeline -->
+        <div class="relative pl-6 sm:pl-8 border-l border-slate-800 space-y-8">
+          <!-- Item 1 -->
+          <div class="reveal relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 ring-4 ring-obsidian"></span>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-semibold text-lg sm:text-xl text-white">Business Analytics Internship</h3>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25">45 Days</span>
+              </div>
+              <p class="text-sm font-medium text-cyan-300">Alfido Tech</p>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Completed a 45-day Business Analytics internship at Alfido Tech, applying structured analytical workflows and reporting tools to real-world datasets.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="reveal delay-100 relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 ring-4 ring-obsidian"></span>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-semibold text-lg sm:text-xl text-white">Research Internship Selection</h3>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25">Selected</span>
+              </div>
+              <p class="text-sm font-medium text-cyan-300">SSNCE Chennai</p>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Selected for a research internship opportunity at SSNCE Chennai, recognizing strong academic consistency and curiosity for applied research.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-24 pb-24 sm:pb-32">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-400"></div>
+
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Open to Collaboration</span>
+          <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-5xl text-white">
+            Let's <span class="text-gradient">Connect</span>
+          </h2>
+          <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed">
+            Looking for a versatile teammate for the Microsoft Bengaluru hackathon or eager to discuss AI, analytics, testing, and product ideas? Reach out directly.
+          </p>
+
+          <!-- Direct Contact Cards -->
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 text-left">
+            <!-- Email Card with Copy Button -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-300 shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <button id="copy-email-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors" aria-label="Copy email address">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span id="copy-label">Copy</span>
+                </button>
+              </div>
+              <a href="mailto:bdeekshithasowmya@gmail.com" class="group">
+                <div class="text-xs font-medium uppercase tracking-wider text-slate-400">Email</div>
+                <div class="mt-1 text-sm font-semibold text-white break-all group-hover:text-violet-300 transition-colors">
+                  bdeekshithasowmya@gmail.com
+                </div>
+              </a>
+            </div>
+
+            <!-- GitHub Card -->
+            <a href="https://github.com/Bdeekshithasowmya" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-300 shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-slate-500 group-hover:text-blue-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider text-slate-400">GitHub</div>
+                <div class="mt-1 text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">
+                  github.com/Bdeekshithasowmya
+                </div>
+              </div>
+            </a>
+
+            <!-- LinkedIn Card -->
+            <a href="https://www.linkedin.com/in/deekshitha-battu-0b3999342/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider text-slate-400">LinkedIn</div>
+                <div class="mt-1 text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors">
+                  Deekshitha Battu
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-800/70 py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-sm text-slate-400">&copy; 2026 Deekshitha Battu</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (for Copy-to-Clipboard) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-slate-900/95 border border-cyan-400/40 text-white text-sm font-medium shadow-2xl shadow-cyan-500/20 backdrop-blur-md">
+      <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span>Email copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    (function () {
+      const EMAIL_ADDRESS = 'bdeekshithasowmya@gmail.com';
+
+      // 1. Sticky Navbar glass effect on scroll
+      const navbar = document.getElementById('navbar');
+      const handleScroll = () => {
+        if (window.scrollY > 20) {
+          navbar.classList.add('bg-obsidian/80', 'backdrop-blur-xl', 'border-b', 'border-slate-800/70', 'shadow-lg');
+        } else {
+          navbar.classList.remove('bg-obsidian/80', 'backdrop-blur-xl', 'border-b', 'border-slate-800/70', 'shadow-lg');
+        }
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 2. Responsive Mobile Menu Toggle
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      const setMenuState = (isOpen) => {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        setMenuState(isCurrentlyHidden);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      // 3. Reveal-on-Scroll using Intersection Observer
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 4. Copy Email to Clipboard + Toast Confirmation
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      const showToast = () => {
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      };
+
+      const fallbackCopy = (text) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          return true;
+        } catch (err) {
+          return false;
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      };
+
+      copyBtn.addEventListener('click', () => {
+        const success = fallbackCopy(EMAIL_ADDRESS);
+        if (success) {
+          copyLabel.textContent = 'Copied!';
+          showToast();
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy';
+          }, 2000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
